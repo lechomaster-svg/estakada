@@ -1,0 +1,28 @@
+{
+ "id": "./",
+ "name": "Estakada: 5 lat",
+ "short_name": "Estakada",
+ "description": "Podeprzyj sypiącą się estakadę w Chorzowie, zdecyduj, ile ruchu wpuścić, i utrzymaj ją przez pięć lat. Darmowa gra w przeglądarce.",
+ "lang": "pl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#13262b",
+ "theme_color": "#13262b",
+ "icons": [
+  {
+   "src": "ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
