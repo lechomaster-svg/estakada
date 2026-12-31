@@ -1,0 +1,24 @@
+{
+  "name": "estakada-ranking",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Marcin Lechowicz",
+  "description": "Shared ranking for the game Estakada: 5 lat",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Baza wyników. Zostaw proponowaną nazwę."
+      },
+      "ADMIN_KEY": {
+        "description": "Hasło do panelu, w którym usuwasz wpisy. Wymyśl własne, co najmniej 12 znaków."
+      }
+    }
+  }
+}
