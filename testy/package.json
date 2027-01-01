@@ -1,0 +1,8 @@
+{
+  "name": "estakada-testy",
+  "private": true,
+  "description": "Automatic tests of the game Estakada: 5 lat",
+  "author": "Marcin Lechowicz",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
