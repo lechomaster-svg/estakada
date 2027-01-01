@@ -38,7 +38,7 @@ h1{font:700 26px/1 "Barlow Condensed",sans-serif;margin:0;flex:1;white-space:now
 #money{text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #money small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--dim)}
 </style>
-<header><h1><button id="logo" aria-label="Estakada: 5 lat, ekran startowy"><b>79</b><span>Estakada: 5 lat</span></button></h1><div id="money"></div><button id="help" aria-label="Zasady gry">?</button><span id="fps" aria-hidden="true"></span><span id="ver">v2.24</span></header>
+<header><h1><button id="logo" aria-label="Estakada: 5 lat, ekran startowy"><b>79</b><span>Estakada: 5 lat</span></button></h1><div id="money"></div><button id="help" aria-label="Zasady gry">?</button><span id="fps" aria-hidden="true"></span><span id="ver">v2.25</span></header>
 <style>
 main{flex:1;position:relative;min-height:0;background:#7fb2d8}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
@@ -94,7 +94,7 @@ footer{padding:0 max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inse
 @media(max-width:899px) and (min-height:481px){header{padding-top:12px!important;padding-bottom:3px}header b{padding:3px 7px}#money small{line-height:1}#help{position:relative;min-height:34px;height:34px;width:40px;padding:0}#help::after{content:"";position:absolute;inset:-12px -12px -8px -6px}
 header{z-index:1;padding-top:8px!important}#ver,#fps{top:calc(100% + 3px);color:#fff;opacity:.72;text-shadow:0 0 2px #0b181c,0 1px 3px #0b181c}#bar{top:16px}#toast{top:68px}
 /* started from the iPhone's home screen, the system blurs a band right below the clock: keep everything readable under it */
-.pwa header{position:absolute;left:0;right:0;top:0;padding-top:26px!important;background:linear-gradient(#13262bcc,#13262b99 55%,#13262b00)!important;pointer-events:none}.pwa header button{pointer-events:auto}.pwa header h1,.pwa #money{text-shadow:0 1px 4px #0b181c}.pwa #money small{color:#e9efe6}.pwa #help{background:#13262b9c}.pwa #bar{top:79px}.pwa #toast{top:131px}.pwa #home .ga{padding-top:54px}.pwa #home .ga::before,.pwa #home .ga::after{top:30px}.pwa #home .pg{padding-top:32px}.pwa #home .bk{top:30px}.pwa #card{padding-top:32px}}
+.pwa header{position:absolute;left:0;right:0;top:0;padding-top:12px!important;background:linear-gradient(#13262bcc,#13262b99 55%,#13262b00)!important;pointer-events:none}.pwa header button{pointer-events:auto}.pwa header h1,.pwa #money{text-shadow:0 1px 4px #0b181c}.pwa #money small{color:#e9efe6}.pwa #help{background:#13262b9c}.pwa #bar{top:65px}.pwa #toast{top:117px}.pwa #home .ga{padding-top:54px}.pwa #home .ga::before,.pwa #home .ga::after{top:30px}.pwa #home .pg{padding-top:32px}.pwa #home .bk{top:30px}.pwa #card{padding-top:32px}}
 @media(max-height:480px){header{padding-top:3px;padding-bottom:3px;height:46px;position:absolute;top:0;left:0;right:0;z-index:1;background:linear-gradient(#13262be6,#13262b99);pointer-events:none}#help{pointer-events:auto;position:relative;min-height:30px;height:30px;padding:0;width:42px}#help::after{content:"";position:absolute;inset:-12px -12px -6px -6px}header b{font-size:16px}h1{font-size:20px}#money{font-size:19px}#money small{line-height:1}
 #bar{position:fixed;top:4px;z-index:1;gap:5px}#bar button{width:36px!important;height:38px!important;min-height:38px;background:var(--panel)}#toast{top:51px;padding:5px 12px;font-size:15px}
 footer{gap:5px;padding-bottom:max(6px,env(safe-area-inset-bottom))}#undo,#wipe,#go{line-height:1!important;padding:1px 3px!important}#wipe span{line-height:1}#kit button,#go,#undo,#wipe{height:42px!important;min-height:42px}#traffic button{min-height:36px;padding:2px 4px}#traffic span,#traffic button{line-height:1.1}}
@@ -1905,6 +1905,10 @@ function beds(){const F=HH-gy;for(const[n,[a,b]]of BEDS.entries()){const y0=gy+F
   // benches facing the promenade
   for(const x of[35.2,39.4,58.4,62.4]){const s=S*1.18,y=gy+F*.5,q=X(x+(x-LEN/2)*.022);if(q>-3*s&&q<W+3*s)benchArt(q,y,s)}}
 const ro=new ResizeObserver(size);
+// An icon on the home screen keeps the page open for days. When the player comes back to it, a newer version is loaded, but never in the middle of a test run:
+// the game in progress is saved all the time and goes on after the reload. Each version is tried only once.
+let asked=0;async function renewPage(){if(!WEB||document.hidden||!(intro||mode==='build')||fin||Date.now()-asked<6e4)return;asked=Date.now();try{const r=await fetch('wersja.txt?'+asked,{cache:'no-store'}),v=(await r.text()).trim();if(!r.ok||!/^v[\d.]+$/.test(v)||v===$('ver').textContent||sessionStorage.getItem('estakada_v')===v||!(intro||mode==='build'))return;sessionStorage.setItem('estakada_v',v);await(await fetch(location.pathname,{cache:'reload'})).text();save();location.reload()}catch{}}
+document.addEventListener('visibilitychange',renewPage);addEventListener('pageshow',renewPage);
 // Pause: the city and the test run stand still; looking around and planning still work
 // Full screen: a button where the browser allows it. Safari on an iPhone does not, there the game has to be started from the home screen.
 if(navigator.standalone)document.documentElement.classList.add('pwa');
