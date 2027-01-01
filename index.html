@@ -38,7 +38,7 @@ h1{font:700 26px/1 "Barlow Condensed",sans-serif;margin:0;flex:1;white-space:now
 #money{text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #money small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--dim)}
 </style>
-<header><h1><button id="logo" aria-label="Estakada: 5 lat, ekran startowy"><b>79</b><span>Estakada: 5 lat</span></button></h1><div id="money"></div><button id="help" aria-label="Zasady gry">?</button><span id="fps" aria-hidden="true"></span><span id="ver">v2.11</span></header>
+<header><h1><button id="logo" aria-label="Estakada: 5 lat, ekran startowy"><b>79</b><span>Estakada: 5 lat</span></button></h1><div id="money"></div><button id="help" aria-label="Zasady gry">?</button><span id="fps" aria-hidden="true"></span><span id="ver">v2.12</span></header>
 <style>
 main{flex:1;position:relative;min-height:0;background:#7fb2d8}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
@@ -182,10 +182,10 @@ const price=(t,ev,y)=>Math.round(KIT[t].cost*(1+DEAR*(y-1))*(ev.id==='sale'?.7:1
 const refund=(p,y)=>Math.round(KIT[p.t].cost*.5*strength(p,y)/5)*5;
 const age=(items,y)=>{for(const p of items)p.w=strength(p,y);return items};
 // The city's demands grow: lorries from year 2, buses from year 5. RULES marks saved games made under these rules.
-const RULES=8,need=(ev,y)=>Math.max(ev.id==='demand'?1:0,y<2?0:y<5?1:2);
+const RULES=9,need=(ev,y)=>Math.max(ev.id==='demand'?1:0,y<2?0:y<5?1:2);
 const START=480;
 // Every game draws one of these layouts of damage and events; a bot has played each of them. BOARD marks the ranking they share.
-const BOARD='rynek-4',POOL='k21 k39 k48 k49 k75 k78 k87 k97 k105 k121 k177 k191 k195 k201 k204 k212 k216 k245 k251 k255 k271 k272 k292 k297 k299 k309 k318 k329 k337 k353 k354 k357'.split(' ');
+const BOARD='rynek-5',POOL='k21 k25 k27 k36 k58 k87 k89 k94 k102 k110 k132 k139 k160 k170 k176 k191 k198 k201 k235 k239 k269 k271 k272 k287 k292 k299 k309 k337 k353 k354 k359 k363'.split(' ');
 // A result is the layout plus a list of yearly moves, so anyone can recompute it.
 const CODE={prop:'S',tower:'W',plate:'N'},UNCODE={S:'prop',W:'tower',N:'plate'};
 const yearCode=(level,exp,items)=>level+(exp?'e':'')+':'+items.map(p=>CODE[p.t]+p.x+(p.old?'':'+')).join('');
